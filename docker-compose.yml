@@ -2,6 +2,7 @@ services:
   pdf-signer:
     build: .
     container_name: pdf-signer
+    image: masdmasd/pdf-signer:latest
     ports:
       - "8080:80"
     restart: unless-stopped
