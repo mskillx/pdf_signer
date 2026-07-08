@@ -1,0 +1,646 @@
+/* ---------------------------------------------------------------------------
+   PDF Signer — global styles
+--------------------------------------------------------------------------- */
+
+:root {
+  --color-bg: #f3f4f8;
+  --color-surface: #ffffff;
+  --color-border: #e3e5ee;
+  --color-text: #1a1f36;
+  --color-text-muted: #6b7186;
+  --color-primary: #4f6df5;
+  --color-primary-dark: #3d58d8;
+  --color-primary-soft: #eef1fe;
+  --color-danger: #e0455a;
+  --color-danger-soft: #fdecef;
+  --shadow-sm: 0 1px 3px rgba(26, 31, 54, 0.08);
+  --shadow-md: 0 4px 16px rgba(26, 31, 54, 0.1);
+  --shadow-lg: 0 12px 40px rgba(26, 31, 54, 0.18);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family:
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    Roboto,
+    'Helvetica Neue',
+    sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Layout ---------- */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.app__body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 9px 18px;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.btn--primary:not(:disabled):hover {
+  background: var(--color-primary-dark);
+}
+
+.btn--secondary {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+}
+
+.btn--secondary:not(:disabled):hover {
+  background: #dfe5fd;
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn--ghost:not(:disabled):hover {
+  background: #f0f1f7;
+}
+
+.btn--small {
+  padding: 4px 12px;
+  font-size: 13px;
+}
+
+/* ---------- Toolbar ---------- */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  z-index: 20;
+  flex-wrap: wrap;
+}
+
+.toolbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.toolbar__logo {
+  font-size: 22px;
+}
+
+.toolbar__title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.toolbar__filename {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  padding: 3px 10px;
+  background: var(--color-bg);
+  border-radius: 999px;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toolbar__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Error banner ---------- */
+
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 24px 0;
+  padding: 10px 16px;
+  background: var(--color-danger-soft);
+  color: #9c2b3c;
+  border: 1px solid #f5c8d0;
+  border-radius: var(--radius-sm);
+}
+
+.error-banner__message {
+  flex: 1;
+}
+
+.error-banner__close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  line-height: 1;
+  color: inherit;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.error-banner__close:focus-visible {
+  outline: 2px solid var(--color-danger);
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+  width: 250px;
+  flex-shrink: 0;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  padding: 18px 16px;
+  overflow-y: auto;
+}
+
+.sidebar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.sidebar__title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.sidebar__empty,
+.sidebar__hint {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.signature-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.signature-list__item {
+  position: relative;
+}
+
+.signature-card {
+  display: block;
+  width: 100%;
+  background:
+    repeating-conic-gradient(#fafafa 0% 25%, #fff 0% 50%) 0 0 / 16px 16px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.signature-card:hover {
+  border-color: #b9c4fa;
+}
+
+.signature-card:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.signature-card--active {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.signature-card__img {
+  display: block;
+  max-height: 64px;
+  margin: 0 auto;
+  pointer-events: none;
+}
+
+.signature-card__delete {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: var(--color-danger);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.signature-card__delete:focus-visible {
+  outline: 2px solid var(--color-danger);
+  outline-offset: 2px;
+}
+
+/* ---------- Upload area ---------- */
+
+.viewer {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.upload-area {
+  flex: 1;
+  margin: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--color-surface);
+  border: 2px dashed #c6cbe0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  text-align: center;
+  padding: 32px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.upload-area:hover,
+.upload-area--dragging {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.upload-area:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.upload-area__icon {
+  font-size: 44px;
+}
+
+.upload-area__title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.upload-area__hint {
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.upload-area__privacy {
+  margin-top: 18px;
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+/* ---------- Viewer / pages ---------- */
+
+.viewer__scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.viewer__placing-hint {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin: 0 auto 16px;
+  width: fit-content;
+  max-width: 100%;
+  background: var(--color-text);
+  color: #fff;
+  font-size: 13px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-md);
+}
+
+.viewer__placing-hint kbd {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-family: inherit;
+}
+
+.viewer__status {
+  margin: 48px auto;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.viewer__status--error {
+  color: var(--color-danger);
+}
+
+.pdf-pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.pdf-page {
+  position: relative;
+  background: var(--color-surface);
+  border-radius: 4px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.pdf-page canvas {
+  display: block;
+}
+
+.pdf-page__placeholder {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(100deg, transparent 40%, rgba(255, 255, 255, 0.6) 50%, transparent 60%)
+    #eceef5;
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.pdf-page__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+
+.pdf-page--placing .pdf-page__overlay {
+  cursor: crosshair;
+}
+
+.pdf-page__number {
+  position: absolute;
+  bottom: 8px;
+  right: 10px;
+  z-index: 6;
+  font-size: 11px;
+  color: var(--color-text-muted);
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  padding: 2px 8px;
+  pointer-events: none;
+}
+
+/* ---------- Placed signatures ---------- */
+
+.placed-signature {
+  z-index: 7;
+}
+
+.placed-signature__inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border: 1.5px dashed transparent;
+  border-radius: 4px;
+  transition: border-color 0.12s ease;
+}
+
+.placed-signature__inner:hover,
+.placed-signature__inner:focus-visible {
+  border-color: #b9c4fa;
+  outline: none;
+}
+
+.placed-signature--selected .placed-signature__inner {
+  border-color: var(--color-primary);
+}
+
+.placed-signature__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+.placed-signature__actions {
+  position: absolute;
+  top: -34px;
+  right: 0;
+  display: flex;
+  gap: 4px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  box-shadow: var(--shadow-sm);
+}
+
+.placed-signature__action {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--color-text);
+}
+
+.placed-signature__action:hover {
+  background: var(--color-primary-soft);
+}
+
+.placed-signature__action--danger:hover {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.placed-signature__action:focus-visible {
+  outline: 2px solid var(--color-primary);
+}
+
+/* Resize handles provided by react-rnd */
+.placed-signature--selected .placed-signature__inner::after {
+  content: '';
+}
+
+/* ---------- Modal ---------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(26, 31, 54, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  width: 640px;
+  max-width: 100%;
+  padding: 24px;
+}
+
+.modal__title {
+  margin: 0 0 4px;
+  font-size: 19px;
+}
+
+.modal__hint {
+  margin: 0 0 16px;
+  color: var(--color-text-muted);
+  font-size: 13.5px;
+}
+
+.signature-canvas-wrap {
+  border: 2px dashed #c6cbe0;
+  border-radius: var(--radius-sm);
+  background:
+    repeating-conic-gradient(#fafafa 0% 25%, #fff 0% 50%) 0 0 / 16px 16px;
+  overflow: hidden;
+}
+
+.signature-canvas {
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.modal__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  gap: 10px;
+}
+
+.modal__actions-right {
+  display: flex;
+  gap: 10px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .app__body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    max-height: 200px;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .signature-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .signature-list__item {
+    width: 150px;
+  }
+
+  .toolbar {
+    padding: 10px 14px;
+  }
+
+  .viewer__scroll {
+    padding: 14px;
+  }
+
+  .upload-area {
+    margin: 16px;
+  }
+}
